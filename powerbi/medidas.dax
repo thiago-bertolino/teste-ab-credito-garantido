@@ -1,0 +1,30 @@
+// Medidas DAX no mesmo padrão usado no dashboard original, adaptadas à base fictícia.
+// Tabela importada: Sessoes  (arquivo data/sessoes_ficticias.csv)
+
+// ---------- Medidas base ----------
+Total Sessoes = SUM ( Sessoes[sessoes] )
+Total Pedidos = SUM ( Sessoes[pedidos] )
+Pedidos com CG = SUM ( Sessoes[pedidos_com_cg] )
+GMV = SUM ( Sessoes[gmv] )
+Receita Passagem = SUM ( Sessoes[receita_passagem] )
+Receita CG = SUM ( Sessoes[receita_cg] )
+Receita Total = [Receita Passagem] + [Receita CG]
+
+// ---------- Indicadores do teste ----------
+% Conversao = DIVIDE ( [Total Pedidos], [Total Sessoes] )
+% Adocao CG = DIVIDE ( [Pedidos com CG], [Total Pedidos] )
+Ticket Medio = DIVIDE ( [GMV], [Total Pedidos] )
+RPU = [% Conversao] * [Ticket Medio]          // GMV por sessão
+Receita Total por Sessao = DIVIDE ( [Receita Total], [Total Sessoes] )
+% Cancelamento CG = DIVIDE ( SUM ( Sessoes[pedidos_cg_cancelados] ), [Pedidos com CG] )
+% Creditos Utilizados = DIVIDE ( SUM ( Sessoes[creditos_utilizados] ), SUM ( Sessoes[creditos_gerados] ) )
+
+// ---------- Controle e Variante (repita o padrão para cada indicador) ----------
+Conversao Controle = CALCULATE ( [% Conversao], Sessoes[grupo] = "Controle" )
+Conversao Variante = CALCULATE ( [% Conversao], Sessoes[grupo] = "Variante" )
+Delta Conversao = DIVIDE ( [Conversao Variante] - [Conversao Controle], [Conversao Controle] )
+
+Receita por Sessao Controle = CALCULATE ( [Receita Total por Sessao], Sessoes[grupo] = "Controle" )
+Receita por Sessao Variante = CALCULATE ( [Receita Total por Sessao], Sessoes[grupo] = "Variante" )
+Delta Receita por Sessao =
+DIVIDE ( [Receita por Sessao Variante] - [Receita por Sessao Controle], [Receita por Sessao Controle] )

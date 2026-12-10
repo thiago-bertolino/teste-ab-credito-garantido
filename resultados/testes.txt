@@ -1,0 +1,5 @@
+Testes calculados sobre a base fictícia (as conclusões são as mesmas do teste real).
+Conversão: z = -8,4 | p-valor < 0,001
+Adoção do CG: z = 35,6 | p-valor < 0,001
+Receita da passagem por sessão (diferença diária, 62 dias): -4,3% | IC 95% [-6,6% ; -2,1%]
+Receita total por sessão (diferença diária, 62 dias): 1,6% | IC 95% [-0,7% ; 3,8%]
